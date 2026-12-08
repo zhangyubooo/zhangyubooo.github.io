@@ -388,9 +388,14 @@ async function begin() {
   }
   if (!state.busy) readyEar();
 }
+const GREET_AFTER_BEGIN_MS = 500;   // let the Begin card fade before Napier starts writing
 function finishBegin() {
   el.begin.hidden = true;
   if (!state.busy) readyEar();
+  if (!state.history.length && !el.log.children.length) {
+    const mine = state.generation;
+    setTimeout(() => { if (mine === state.generation && !el.log.children.length) napierWrites(addLine("napier"), GREETING); }, GREET_AFTER_BEGIN_MS);
+  }
 }
 el.beginGo.addEventListener("click", begin);
 
@@ -452,7 +457,8 @@ const ping = () => wake().then(() => setAwake(true), () => setAwake(false));
 ping();
 setInterval(ping, kiosk ? KEEP_AWAKE_MS : 5 * KEEP_AWAKE_MS);
 
-function startOver() {
+/** Start a fresh conversation. greet=false leaves the log empty (before Begin is pressed). */
+function startOver(greet = true) {
   state.generation++;
   state.busy = false;
   state.history = [];
@@ -466,7 +472,7 @@ function startOver() {
   el.log.replaceChildren();
   openPen(false);
   readyEar();
-  napierWrites(addLine("napier"), GREETING);
+  if (greet) napierWrites(addLine("napier"), GREETING);
 }
 
 // Idle: a shared station must not show one visitor's conversation to the next.
@@ -504,7 +510,7 @@ const idle = (function watchIdle() {
 })();
 
 startDust(el.frame);
-startOver();
+startOver(false);                   // Napier greets once Begin is pressed (or the kiosk starts)
 if (kiosk) begin(); else { el.begin.hidden = false; el.beginGo.focus(); }
 
 // For automated tests: feed made-up hands without a camera.

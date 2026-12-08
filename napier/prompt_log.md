@@ -286,3 +286,8 @@ Result: yes; the laptop on the floor (lid tilted back) or an iPhone camera under
 
 Result: the status line wraps below the heading, right-aligned, and the waking message is shorter. The letter-by-letter writing treated a whole Chinese sentence as one unbreakable word; now each Chinese character is its own unit (opening brackets stick to the next character, closing punctuation to the one before), and Chinese answers are set upright in a Song face. The backend returns `question_en` and `reply_en` when the visitor didn't ask in English, and the page shows them in grey under the question and the answer.
 
+**Prompt 45**
+> At the very start, Napier's greeting begins writing before I press Begin. Make it start after I press it.
+
+Result: the page loads with an empty conversation; Napier writes his greeting half a second after Begin is pressed (or after the kiosk starts by itself). Start over and the idle reset still greet straight away.
+
