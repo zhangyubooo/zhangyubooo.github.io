@@ -52,6 +52,31 @@ if (journey) {
   stops.forEach((s) => stopObserver.observe(s));
   activate('1');
   journey.classList.add('is-live');   // only now does the CSS dim the other stops
+
+  /* The plan should let go exactly when stop 09's number reaches the plan's top edge.
+     CSS makes the last stop at least as tall as the plan, which is enough when its
+     content is short. Now that the stops are wider, the 09 render can make that stop
+     taller than the plan, and the plan would stay pinned too long. A sticky element
+     stops when its margin box reaches the end of its column, so a bottom margin of
+     exactly the overflow makes it let go earlier, at the right moment. */
+  const plan = journey.querySelector('.nx-plan');
+  const last = stops[stops.length - 1];
+  const lastNum = last && last.querySelector('.nx-stop__num');
+  const desktop = window.matchMedia('(min-width: 901px)');
+
+  function fitRelease() {
+    plan.style.marginBottom = '0px';
+    if (!desktop.matches) return;
+    const fromNumToEnd = last.getBoundingClientRect().bottom - lastNum.getBoundingClientRect().top;
+    const extra = fromNumToEnd - plan.getBoundingClientRect().height;
+    if (extra > 0) plan.style.marginBottom = extra + 'px';
+  }
+
+  if (plan && lastNum) {
+    new ResizeObserver(fitRelease).observe(last);
+    window.addEventListener('resize', fitRelease);
+    fitRelease();
+  }
 }
 
 

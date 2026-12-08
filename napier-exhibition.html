@@ -113,16 +113,14 @@
       <div class="nx-body">
         <!-- The two artifacts side by side, as they sit together in the Posner case:
              the rods (left) and the book (right) — the two halves of one system. -->
-        <div class="nx-photos nx-photos--two">
+        <div class="nx-photos nx-photos--two nx-photos--tall">
           <figure>
-            <!-- PHOTO: <img src="images/napier-artifact-rods.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · Napier's rods at the Posner Center</span></div>
-            <figcaption>Napier's rods, in their box · Posner Center</figcaption>
+            <img src="images/napier-artifact-rods.jpg" alt="Napier's rods in a museum case: a set of pear-wood rods laid out beside their book-shaped case on a black plinth, with the wall label below" width="1300" height="1625" loading="lazy">
+            <figcaption>Napier's rods, Cambridge, England, c. 1690 · Posner Center</figcaption>
           </figure>
           <figure>
-            <!-- PHOTO: <img src="images/napier-artifact-book.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · Rabdologia at the Posner Center</span></div>
-            <figcaption><em>Rabdologia</em>, Edinburgh, 1617 · Posner Center</figcaption>
+            <img src="images/napier-artifact-book.jpg" alt="An early Italian edition of Rabdologia in a museum case, open at the promptuary pages with a fold-out plate of numbered strips, with the wall label below" width="1300" height="1625" loading="lazy">
+            <figcaption><em>Rabdologia</em>, Italian edition, Verona, 1623, open at the promptuary · Posner Center</figcaption>
           </figure>
         </div>
 
@@ -167,12 +165,9 @@
             completes what the first pass left out.</li>
         </ol>
 
-        <!-- WALKTHROUGH (Vimeo): replace the placeholder div with
-             <iframe src="https://player.vimeo.com/video/VIDEO_ID?dnt=1&title=0&byline=0&portrait=0"
-                     title="Walkthrough of the exhibition" allow="autoplay; fullscreen; picture-in-picture"
-                     allowfullscreen loading="lazy"></iframe> -->
+        <!-- Walkthrough (Vimeo). Player loads only when scrolled near (loading="lazy"). -->
         <div class="nx-video">
-          <div class="nx-ph"><span>Walkthrough video · Vimeo</span></div>
+          <iframe src="https://player.vimeo.com/video/1253519797?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Walkthrough of the exhibition (render)" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -184,24 +179,23 @@
       <div class="nx-body nx-journey">
         <!--
           The plan. Pinned while the stops scroll past.
-          FLOOR PLAN: replace the placeholder div with
-            <img class="nx-plan__img" src="images/napier-plan.png" alt="Floor plan of the hallway with the nine stops numbered">
-          A plan drawn vertically (entrance at the bottom, projection at the top) fits this
-          column best. The dot positions below are placeholders in the right order only. Then move each numbered dot onto its stop: --x is from the left edge,
-          --y from the top, both as a percentage of the plan image.
+          images/napier-plan.png is Yubo's floor plan with his route in green, turned 90° so
+          the entrance is at the bottom and the projection at the top: the visitor walks "up"
+          the plan, facing the same way as the renders. North is on the left.
+          Each dot sits on its stop: --x from the left edge, --y from the top, in % of the image.
         -->
         <div class="nx-plan" aria-hidden="true">
           <div class="nx-plan__frame">
-            <div class="nx-plan__img nx-ph"><span>Floor plan</span></div>
-            <span class="nx-dot" data-stop="1" style="--x:50%; --y:94%">1</span>
-            <span class="nx-dot" data-stop="2" style="--x:50%; --y:80%">2</span>
-            <span class="nx-dot" data-stop="3" style="--x:20%; --y:70%">3</span>
-            <span class="nx-dot" data-stop="4" style="--x:80%; --y:60%">4</span>
-            <span class="nx-dot" data-stop="5" style="--x:50%; --y:48%">5</span>
-            <span class="nx-dot" data-stop="6" style="--x:20%; --y:36%">6</span>
-            <span class="nx-dot" data-stop="7" style="--x:50%; --y:14%">7</span>
-            <span class="nx-dot" data-stop="8" style="--x:82%; --y:7%">8</span>
-            <span class="nx-dot" data-stop="9" style="--x:16%; --y:90%">9</span>
+            <img class="nx-plan__img" src="images/napier-plan.png" alt="" width="730" height="1600" loading="lazy">
+            <span class="nx-dot" data-stop="1" style="--x:60.3%; --y:94.7%">1</span>
+            <span class="nx-dot" data-stop="2" style="--x:59.6%; --y:72.8%">2</span>
+            <span class="nx-dot" data-stop="3" style="--x:46.8%; --y:66.2%">3</span>
+            <span class="nx-dot" data-stop="4" style="--x:59.6%; --y:58.2%">4</span>
+            <span class="nx-dot" data-stop="5" style="--x:59.6%; --y:49.2%">5</span>
+            <span class="nx-dot" data-stop="6" style="--x:59.6%; --y:40.7%">6</span>
+            <span class="nx-dot" data-stop="7" style="--x:59.6%; --y:25.5%">7</span>
+            <span class="nx-dot" data-stop="8" style="--x:84.5%; --y:32.5%">8</span>
+            <span class="nx-dot" data-stop="9" style="--x:27.2%; --y:80.7%">9</span>
           </div>
         </div>
 
@@ -213,7 +207,7 @@
           <li class="nx-stop" data-stop="1">
             <p class="nx-stop__num">01<span class="nx-stop__verb">Arrive</span></p>
             <h3>Entrance</h3>
-            <p>Visitors come in through the door in the west wall, with the reception desk on their left for information and directions. Straight ahead, at the far east end of the hallway, the wall-and-floor projection is already in sight.</p>
+            <p>Visitors come in through the door in the west wall, with the reception desk on their right for information and directions. Straight ahead, at the far east end of the hallway, the wall-and-floor projection is already in sight.</p>
             <figure class="nx-stop__img">
               <img src="images/napier-render-01-entrance.jpg" alt="Render of the entrance: a white marble reception desk marked Making Calculation Visible, with the long hallway behind it" width="1920" height="1080" loading="lazy">
             </figure>
@@ -307,23 +301,17 @@
     <article class="nx-row nx-proto" id="p01" aria-labelledby="h-p01">
       <p class="nx-label nx-label--sub"><span class="nx-label__num">P01</span>Stop 02</p>
       <div class="nx-body">
-        <!-- No video for P01: it is an object, not an interaction, so three photos tell it
-             better — measure, hold, look closely. The CAD model is the 3D viewer further down. -->
-        <div class="nx-photos">
+        <!-- No video for P01: it is an object, not an interaction, so two photos tell it
+             better — measuring the original, then the replica in the hand. The CAD model is
+             the 3D viewer further down. -->
+        <div class="nx-photos nx-photos--two">
           <figure>
-            <!-- PHOTO: <img src="images/napier-p01-measure.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · measuring the original with calipers</span></div>
+            <img src="images/napier-p01-measure.jpg" alt="Digital calipers measuring the original wooden rods laid side by side on black cloth, reading 3.4445 inches" width="1600" height="1067" loading="lazy">
             <figcaption>Measuring the original at the Posner Center</figcaption>
           </figure>
           <figure>
-            <!-- PHOTO: <img src="images/napier-p01-hand.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · a replica in the hand</span></div>
-            <figcaption>A replica, at full size, in the hand</figcaption>
-          </figure>
-          <figure>
-            <!-- PHOTO: <img src="images/napier-p01-detail.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · printed faces up close</span></div>
-            <figcaption>The printed faces, up close</figcaption>
+            <img src="images/napier-p01-hand.jpg" alt="Two hands laying out the 3D-printed replica rods on a table, beside the printed tray and case" width="1600" height="1067" loading="lazy">
+            <figcaption>The printed replica — rods, tray and case — at full size, in the hand</figcaption>
           </figure>
         </div>
         <div class="nx-proto__text">
@@ -352,24 +340,22 @@
     <article class="nx-row nx-proto" id="p02" aria-labelledby="h-p02">
       <p class="nx-label nx-label--sub"><span class="nx-label__num">P02</span>Stop 04</p>
       <div class="nx-body">
-        <div class="nx-video"><div class="nx-ph"><span>Prototype 02 video · Vimeo</span></div></div>
-        <!-- One large photo (the same width as the video), then two side by side:
-             what it is → how it knows which rod is which → how it answers. -->
+        <div class="nx-video"><iframe src="https://player.vimeo.com/video/1253521944?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Prototype 02 video: the Napier's rods table" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <!-- One large photo (the same width as the video), then two side by side, going
+             from wide to close: what it is → a person using it → how it knows which rod
+             is which. -->
         <div class="nx-photos nx-photos--feature">
           <figure>
-            <!-- PHOTO: <img src="images/napier-p02-table.jpg" alt="…" width="1920" height="1080" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · the whole table, lit</span></div>
+            <img src="images/napier-p02-table.jpg" alt="The rods table seen from the front: a black pillar printed as the top of a giant rod, with the rod holder, tray and a red display showing 564 × 7 on top" width="1920" height="1280" loading="lazy">
             <figcaption>The whole table: its base is a giant Napier's rod</figcaption>
           </figure>
           <figure>
-            <!-- PHOTO: <img src="images/napier-p02-rods.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · rods and resistor caps</span></div>
-            <figcaption>Four-sided rods; a resistor in each cap tells the Arduino which face is up</figcaption>
+            <img src="images/napier-p02-hands.jpg" alt="A visitor at the table, the display showing 888 × 7, writing on the lit board with a pen" width="1600" height="1067" loading="lazy">
+            <figcaption>The rods placed, the visitor adds along the diagonals on the writing board</figcaption>
           </figure>
           <figure>
-            <!-- PHOTO: <img src="images/napier-p02-lights.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · the lit row</span></div>
-            <figcaption>Three rods in place: only the multiplier's row stays lit</figcaption>
+            <img src="images/napier-p02-contacts.jpg" alt="Close-up of the ends of eight printed rods, each with a ring of copper contact pads" width="1600" height="1067" loading="lazy">
+            <figcaption>Copper pads on each rod's end meet pogo pins in the table; a resistor inside tells the Arduino which face is up</figcaption>
           </figure>
         </div>
         <div class="nx-proto__text">
@@ -388,21 +374,18 @@
     <article class="nx-row nx-proto" id="p03" aria-labelledby="h-p03">
       <p class="nx-label nx-label--sub"><span class="nx-label__num">P03</span>Stop 07</p>
       <div class="nx-body">
-        <div class="nx-video"><div class="nx-ph"><span>Prototype 03 video · Vimeo</span></div></div>
+        <div class="nx-video"><iframe src="https://player.vimeo.com/video/1253521013?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Prototype 03 video: location arithmetic on the floor" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <!-- Two photos of what the video can't show: how the room is set up, and how it
              knows where people are standing. -->
         <div class="nx-photos nx-photos--two">
           <figure>
-            <!-- PHOTO: <img src="images/napier-p03-calibration.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · auto-calibration in the Spatial Lab</span></div>
+            <img src="images/napier-p03-calibration.jpg" alt="A person standing on a projected floor square during calibration, the doubling grid projected on the wall behind and CALIBRATION 1/3 on the floor" width="1620" height="1080" loading="lazy">
             <figcaption>Auto-calibration: one person walks a few squares, and setup that took tens
               of minutes takes one.</figcaption>
           </figure>
           <figure>
-            <!-- PHOTO: <img src="images/napier-p03-zed.jpg" alt="…" width="1500" height="1000" loading="lazy"> -->
-            <div class="nx-ph"><span>Photo · the ZED camera</span></div>
-            <figcaption>The ZED stereo camera, out of the way in a corner, reads where everyone
-              is standing.</figcaption>
+            <img src="images/napier-p03-zed.jpg" alt="The ZED stereo camera on a stand in the lab" width="1600" height="1067" loading="lazy">
+            <figcaption>The ZED stereo camera reads where everyone is standing.</figcaption>
           </figure>
         </div>
         <div class="nx-proto__text">
