@@ -158,8 +158,8 @@ body.is-kiosk, body.is-kiosk * { cursor: none !important; }
 .rods__hint .glyph { font-size: calc(24 * var(--u)); color: var(--cream); }
 
 /* ⑥ Side wall: the conversation ----------------------------------------------- */
-.side__head { display: flex; justify-content: space-between; align-items: baseline; }
-.status { margin: 0; font-size: calc(19 * var(--u)); font-style: italic; color: var(--grey); }
+.side__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: calc(10 * var(--u)) calc(24 * var(--u)); }
+.status { margin: 0 0 0 auto; text-align: right; font-size: calc(19 * var(--u)); font-style: italic; color: var(--grey); }
 .status::before {
   content: ""; display: inline-block; width: calc(11 * var(--u)); height: calc(11 * var(--u)); margin-right: calc(10 * var(--u));
   border-radius: 50%; background: var(--grey); vertical-align: middle; animation: pulse 1.6s ease-in-out infinite;
@@ -191,6 +191,13 @@ body.is-kiosk, body.is-kiosk * { cursor: none !important; }
   animation: hint 1.2s ease-in-out infinite;
 }
 .word { display: inline-block; white-space: nowrap; }
+/* Chinese / Japanese answers: upright, in a Song (serif) face; IM Fell has no CJK letters */
+.line--napier.is-cjk .line__text {
+  font-family: var(--napier), "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-style: normal; line-height: 1.5;
+}
+/* English translation under a question or answer in another language */
+.line__en { margin: calc(6 * var(--u)) 0 0; font-size: calc(19 * var(--u)); line-height: 1.4; font-style: italic; color: var(--grey); animation: fade-in .8s ease; }
 .letter { display: inline-block; opacity: 0; animation: surface .9s ease-out forwards; }
 
 /* ⑦ Typing line (testing only, "/") ------------------------------------------- */

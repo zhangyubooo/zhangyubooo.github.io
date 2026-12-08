@@ -46,7 +46,9 @@ gallery's camera and microphone, and full screen standing in for the projection.
    a rod until the bar fills.
 3. **Raise an open hand** and keep it up while you speak. The bar turns orange and shows your voice.
    **Lower your hand** to send. Napier shows what he heard ("You asked"), then answers. Any language
-   works; he answers in the language he is asked in.
+   works; he answers in the language he is asked in, and a question or answer in another language
+   gets its English translation underneath in grey. Chinese answers are set upright in a Song face
+   (IM Fell has no Chinese letters) and wrap between characters.
 4. After a minute with no hands in view the station asks "Still there?" and starts over, so one
    visitor's conversation is never left for the next. Raising a hand keeps it.
 

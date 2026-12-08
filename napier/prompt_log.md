@@ -281,3 +281,8 @@ Result (advice): wake the backend first, `?kiosk=1` full screen, a screen record
 
 Result: yes; the laptop on the floor (lid tilted back) or an iPhone camera under the projection. Since pointing moves the ring by the hand's position in the camera image, the reach box is now adjustable for a visitor standing further away: `?reach=` and `?reachY=`, or live with `[ ]` and the arrow keys (the camera view draws the box, the address bar keeps the values). The camera now asks for 1280 × 720 (`?lowres=1` for 640 × 360).
 
+**Prompt 44** (after recording tests, with two screenshots)
+> Fix two things: when the answer takes longer, the text in the top right runs into "THE CONVERSATION" on the left; and when I ask in Chinese the answer isn't shown in full. My question and the answer should also come with an English translation.
+
+Result: the status line wraps below the heading, right-aligned, and the waking message is shorter. The letter-by-letter writing treated a whole Chinese sentence as one unbreakable word; now each Chinese character is its own unit (opening brackets stick to the next character, closing punctuation to the one before), and Chinese answers are set upright in a Song face. The backend returns `question_en` and `reply_en` when the visitor didn't ask in English, and the page shows them in grey under the question and the answer.
+

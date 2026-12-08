@@ -163,13 +163,28 @@ function addLine(role, text = "", who = role === "napier" ? "Napier" : "You") {
   return line;
 }
 
-async function napierWrites(line, text, note = "") {
+const HAS_CJK = /[\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF]/;
+
+/** A question or answer not in English gets its English translation underneath. */
+function addEnglish(line, text) {
+  if (!text) return;
+  const en = document.createElement("p");
+  en.className = "line__en";
+  en.lang = "en";
+  en.textContent = text;
+  line.append(en);
+  el.log.scrollTop = el.log.scrollHeight;
+}
+
+async function napierWrites(line, text, note = "", english = "") {
   line.classList.remove("is-writing");
+  line.classList.toggle("is-cjk", HAS_CJK.test(text));
   const p = line.querySelector(".line__text");
   const follow = setInterval(() => { el.log.scrollTop = el.log.scrollHeight; }, 120);
   if (state.voice) speak(text);
   await writeInscription(p, null, text);
   clearInterval(follow);
+  addEnglish(line, english);
   if (note) {
     const small = document.createElement("span");
     small.className = "line__note";
@@ -226,17 +241,19 @@ async function send({ preset = null, question = "", spoken = false, rod = null }
   hush();
   setEar("busy");
   el.frame.classList.add("is-thinking");
-  addLine("visitor", question, rod ? `Rod ${rod}` : spoken ? "You asked" : "You");
+  const askedLine = addLine("visitor", question, rod ? `Rod ${rod}` : spoken ? "You asked" : "You");
   const answer = addLine("napier");
   answer.classList.add("is-writing");
-  const hint = setTimeout(() => { el.status.textContent = "Napier is waking. The first answer can take up to a minute."; }, WAKING_HINT_MS);
+  const hint = setTimeout(() => { el.status.textContent = "Napier is waking… the first answer may take a minute"; }, WAKING_HINT_MS);
 
-  let reply, note = "", suggested = [];
+  let reply, note = "", suggested = [], english = {};
   try {
     const history = state.history.slice(-HISTORY_TURNS);
-    ({ reply, next: suggested = [] } = await askNapier(preset
+    let question_en, reply_en;
+    ({ reply, next: suggested = [], question_en, reply_en } = await askNapier(preset
       ? { zone: "portrait", preset: preset.id, history }
       : { zone: "portrait", question, history }));
+    english = { question: question_en || "", reply: reply_en || "" };
     setAwake(true);
   } catch (err) {
     if (err.offline) { reply = fromNotes(question, preset); note = "From Napier’s notes: the live portrait is resting."; setAwake(false); }
@@ -249,7 +266,8 @@ async function send({ preset = null, question = "", spoken = false, rod = null }
   el.frame.classList.remove("is-thinking");
   state.history.push({ role: "visitor", text: question }, { role: "napier", text: reply });
   setRods(nextItems(Array.isArray(suggested) ? suggested : []));
-  await napierWrites(answer, reply, note);
+  addEnglish(askedLine, english.question);
+  await napierWrites(answer, reply, note, english.reply);
   if (mine !== state.generation) return;
   state.busy = false;
   readyEar();
