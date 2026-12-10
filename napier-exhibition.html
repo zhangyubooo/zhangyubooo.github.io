@@ -51,11 +51,13 @@
 
   <!-- ========== Hero: one full screen ========== -->
   <section class="nx-hero" data-nx-hero>
-    <!-- HERO VIDEO: replace the placeholder div with
-         <video src="videos/napier-hero.mp4" poster="images/napier-hero-poster.jpg"
-                autoplay muted loop playsinline aria-label="…what the montage shows…"></video>
-         Keep the mp4 under ~20 MB (H.264, 1920 wide is plenty). It is cropped, never squashed. -->
-    <div class="nx-hero__media nx-ph"><span>Hero montage · videos/napier-hero.mp4</span></div>
+    <!-- Hero montage: 24 s, silent, loops seamlessly (the last shot fades into the first frame).
+         Built from the camera originals by web pics/_hero_work/build_hero.sh; 8 MB, H.264 1920x1080. -->
+    <div class="nx-hero__media">
+      <video src="videos/napier-hero.mp4" poster="images/napier-hero-poster.jpg"
+             autoplay muted loop playsinline preload="auto"
+             aria-label="Montage: the original Napier's rods and Rabdologia at the Posner Center; the 3D model of the rod box unpacking; a hand lifting a printed rod; rods placed in the lit table; adding along the diagonals; a visitor stepping on the projected floor grid; a counter sliding down a diagonal on the wall; Ask Napier listening to a raised hand; a rendered walk down the exhibition hallway."></video>
+    </div>
 
     <div class="nx-hero__caption">
       <h1 class="nx-hero__title">Hybrid Exhibition: Napier</h1>
@@ -404,7 +406,7 @@
     <article class="nx-row nx-proto" id="p04" aria-labelledby="h-p04">
       <p class="nx-label nx-label--sub"><span class="nx-label__num">P04</span>Stop 08</p>
       <div class="nx-body">
-        <div class="nx-video"><iframe src="https://player.vimeo.com/video/1253727470?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Prototype 04 video: Ask Napier" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="nx-video"><iframe src="https://player.vimeo.com/video/1254137580?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Prototype 04 video: Ask Napier" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="nx-proto__text">
           <h3 id="h-p04">Ask Napier</h3>
           <p>The last corner, as a web page. Point at one of the three question rods under
@@ -412,7 +414,13 @@
             of your camera, ask out loud, and lower it to finish. After each answer the rods change
             to new questions.</p>
           <p class="nx-mono nx-tools">MediaPipe hand tracking · Voice input · LLM</p>
-          <a class="nx-link" href="napier/" target="_blank" rel="noopener">Try it ↗</a>
+          <!-- The one live prototype: a pill button, the same shape as P01's Unpack button, so on
+               this page "pill = something you can operate" and "underline = a link to read on".
+               The note says up front that it asks for camera and mic (and is why the video stays). -->
+          <p class="nx-try">
+            <a class="nx-try__btn" href="napier/" target="_blank" rel="noopener">Try Ask Napier ↗</a>
+            <span class="nx-try__note">Live in your browser · needs camera and microphone</span>
+          </p>
         </div>
       </div>
     </article>
@@ -437,22 +445,22 @@
       </div>
     </section>
 
-    <!-- ========== Closing row ========== -->
-    <section class="nx-row nx-row--end" aria-label="More">
-      <p class="nx-label nx-label--sub"><span class="nx-label__num">—</span>More</p>
-      <div class="nx-body nx-more">
-        <a class="nx-link" href="https://medium.com/@yubozhan/environments-studio-i-39203d7a61a4"
-           target="_blank" rel="noopener">The full process on Medium ↗</a>
-        <a class="nx-link" href="work.html">All work →</a>
-      </div>
-    </section>
-
   </div>
 </main>
 
-<footer class="footer">
-  <p>Photography: <!-- TODO credits --> —</p>
-  <p>© 2026 Yubo Zhang</p>
+<!-- The page ends straight into the footer: no separate "More" section. Same grid as the
+     sections: credits (small grey mono, fine print) in the label column, the two onward links
+     (body font, they are navigation) in the content column; phones: links first. -->
+<footer class="footer nx-footer">
+  <nav class="nx-footer__links" aria-label="More">
+    <a class="nx-link" href="https://medium.com/@yubozhan/environments-studio-i-39203d7a61a4"
+       target="_blank" rel="noopener">The full process on Medium ↗</a>
+    <a class="nx-link" href="work.html">All work →</a>
+  </nav>
+  <div class="nx-footer__credits">
+    <p>Photography: Yubo Zhang</p>
+    <p>© 2026 Yubo Zhang</p>
+  </div>
 </footer>
 
 <script src="script.js"></script>

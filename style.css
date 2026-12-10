@@ -353,6 +353,18 @@ a { color: inherit; }
   object-position: var(--work-pos, 50% 50%);
 }
 
+/* A light or busy cover under a white caption: a dark gradient up from the bottom edge,
+   only as high as the caption needs, so the picture above stays untouched.
+   Add .work__media--shade together with --work-ink: #fff on the .work. */
+.work__media--shade::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
 /* Caption: two lines, centred at the bottom of the screen, on top of the cover —
    the same place the reference site puts its project titles. Deliberately small:
    the work is the loud part. */
@@ -385,14 +397,15 @@ a { color: inherit; }
 }
 
 /* A screen that leads to a detail page: an empty link stretched over the whole screen,
-   on top of the cover and the caption. Hovering underlines the project title, so the
-   screen tells you it can be opened without any extra button. */
+   on top of the cover and the caption. No hover underline: the link is the whole screen,
+   so the mouse is always over it and the line would never go away. The pointer cursor
+   says it can be opened. Keyboard focus still underlines the title (focus-visible shows
+   only for keyboard users, never for a mouse), so tabbing through the page shows where you are. */
 .work__link {
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-.work:has(.work__link:hover) .work__title,
 .work:has(.work__link:focus-visible) .work__title {
   text-decoration: underline;
   text-underline-offset: 4px;

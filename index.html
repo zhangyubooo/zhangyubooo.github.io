@@ -72,12 +72,20 @@
 
     <!-- ▼▼▼ Add or reorder selected work below. Keep ids selected-1, -2, -3 in order. ▼▼▼ -->
 
-    <article class="work" id="selected-1" data-page>
+    <article class="work" id="selected-1" data-page style="--work-ink: #fff">
       <!-- The whole screen is the link: an empty <a> stretched over the page (see .work__link).
            Add the same line to the other two screens once their detail pages exist. -->
       <a class="work__link" href="napier-exhibition.html" aria-label="Hybrid Exhibition: Napier — view the project"></a>
-      <div class="work__media" style="--work-bg: #efefef">
-        <!-- cover goes here -->
+      <!-- Cover: a 10 s short cut of the detail page's hero montage, only the shots where hands
+           and bodies work the pieces (lift a rod, rods into the lit table, step onto the floor grid,
+           a counter sliding down the wall). The full 24 s story stays on the detail page.
+           Silent, loops seamlessly, plays only on screen (data-autoplay, script.js ③).
+           --work-pos 45%: on a tall phone screen the crop slides a little left so the person
+           on the floor grid stays in view. --shade: a dark gradient under the white caption. -->
+      <div class="work__media work__media--shade" style="--work-bg: #111; --work-pos: 45% 50%">
+        <video src="videos/napier-cover.mp4" poster="images/napier-cover-poster.jpg"
+               muted loop playsinline data-autoplay
+               aria-label="A hand lifts a 3D-printed Napier's rod; rods are placed in the table and their row lights up; a visitor steps onto the projected floor grid; a counter slides down a diagonal on the wall"></video>
       </div>
       <div class="work__caption">
         <h3 class="work__title">Hybrid Exhibition: Napier</h3>

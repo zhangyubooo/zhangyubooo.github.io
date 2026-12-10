@@ -17,11 +17,23 @@
 .page-nx { background: var(--c-bg); }
 
 .nx-hero {
+  --nx-ink: #fff;          /* white type: the montage is mostly dark rooms */
   position: relative;
   height: 100vh;
   height: 100svh;          /* same vh/svh pair as the home page screens */
   overflow: hidden;
-  color: var(--nx-ink, var(--c-text));   /* on a dark video, set --nx-ink: #fff on .nx-hero */
+  background: #111;        /* shows for a moment before the poster frame loads */
+  color: var(--nx-ink, var(--c-text));
+}
+/* A soft dark fade at the bottom keeps the white title readable on the bright shots too
+   (the rods table was filmed on a light grey backdrop). */
+.nx-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(to top, rgba(0, 0, 0, .6), rgba(0, 0, 0, 0));
+  pointer-events: none;
 }
 
 /* The montage fills the screen edge to edge; cropped to fit, never squashed. */
@@ -39,6 +51,7 @@
    the name in full colour, the subtitle a step lighter. */
 .nx-hero__caption {
   position: absolute;
+  z-index: 1;              /* above the fade */
   left: var(--gutter);
   right: var(--gutter);
   bottom: var(--s-6);
@@ -51,7 +64,7 @@
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
-.nx-hero__sub { opacity: .55; }
+.nx-hero__sub { opacity: .75; }   /* .55 on the home page; white over video needs more */
 
 .nx-hero__meta {
   margin-top: var(--s-3);
@@ -498,6 +511,36 @@
 .nx-model__toggle:hover { background: var(--c-text); color: var(--c-bg); }
 .nx-model__toggle:disabled { opacity: .4; cursor: default; background: var(--c-bg); color: var(--c-text); }
 
+/* "Try Ask Napier": the only prototype you can run here. Same pill as the Unpack button
+   above (border, radius, mono), but filled black — the one solid control on the page —
+   and it empties on hover, the reverse of Unpack. Stands out by form, not by type size. */
+.nx-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+.nx-try__btn {
+  display: inline-block;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid var(--c-text);
+  border-radius: 999px;
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+.nx-try__btn:hover { background: var(--c-bg); color: var(--c-text); }
+.nx-try__btn:focus-visible { outline: 2px solid var(--c-text); outline-offset: 3px; }
+.nx-try__note {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+
 /* What you can do right now, in the model's own words: bottom centre of the stage */
 .nx-model__hint {
   position: absolute;
@@ -532,9 +575,29 @@
   color: var(--c-muted);
 }
 
-.nx-more { display: flex; flex-wrap: wrap; gap: var(--s-5); }
-.nx-more .nx-link { font-size: var(--t-base); }
-.nx-row--end { padding-bottom: var(--s-6); }
+/* Footer: the page ends here (the separate "More" row was folded in, 2026-12-10).
+   Same two-column grid as every section above: the credits (fine print) sit in the
+   label column, the onward links in the content column. Nothing at the bottom right,
+   where the floating chat button lives. The top rule is drawn inside the gutters, so it
+   lines up with the section rules instead of running edge to edge like the padded box.
+   Phones: one column, links first, credits under them. */
+.nx-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  column-gap: var(--s-4);
+  row-gap: var(--s-4);
+  align-items: start;
+  border-top: 0;
+  background: linear-gradient(var(--c-line), var(--c-line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+.nx-footer__credits { grid-column: 1; grid-row: 1; }
+.nx-footer__links { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+.nx-footer__links .nx-link { font-family: var(--font-sans); font-size: var(--t-base); color: var(--c-text); }
+@media (max-width: 900px) {
+  .nx-footer { grid-template-columns: 1fr; }
+  .nx-footer__links { grid-column: 1; grid-row: 1; }
+  .nx-footer__credits { grid-column: 1; grid-row: 2; }
+}
 
 
 /* ⑧ PHONES AND NARROW WINDOWS --------------------------------

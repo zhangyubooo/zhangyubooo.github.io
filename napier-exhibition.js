@@ -25,6 +25,21 @@ if (nxNav && nxHero) {
   nxNav.classList.add('is-visible');
 }
 
+/* The hero montage plays only while it is on screen, and not at all for people who
+   ask their system for reduced motion (they see the poster frame, the original rods). */
+const nxVideo = nxHero && nxHero.querySelector('video');
+if (nxVideo) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    nxVideo.removeAttribute('autoplay');
+    nxVideo.pause();
+  } else {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) nxVideo.play().catch(() => {});
+      else nxVideo.pause();
+    }).observe(nxHero);
+  }
+}
+
 
 /* ② JOURNEY --------------------------------------------------
    rootMargin shrinks the "viewport" the observer watches to a thin band across the
