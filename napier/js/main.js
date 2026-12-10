@@ -61,6 +61,7 @@ function nudgeReach(dSize, dY) {
   reach.size = Math.round(Math.min(1, Math.max(0.2, reach.size + dSize)) * 100) / 100;
   reach.cy = Math.round(Math.min(0.8, Math.max(0.2, reach.cy + dY)) * 100) / 100;
   setReach(reach);
+  REACH.highlightUntil = performance.now() + 3000;   // camera view shows the box clearly for 3 s
   params.set("reach", reach.size); params.set("reachY", reach.cy);
   history.replaceState(null, "", `?${params}`);
   earNote(`Reach ${reach.size} · height ${reach.cy}`);
@@ -438,7 +439,8 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === " ") { e.preventDefault(); if (!e.repeat) startListening(); }
   else if (e.key === "/") { e.preventDefault(); openPen(true); }
   else if (e.key === "Escape") { e.preventDefault(); startOver(); }
-  else if (e.key === "[" || e.key === "]") { e.preventDefault(); nudgeReach(e.key === "[" ? -0.05 : 0.05, 0); }
+  // e.code, not e.key: with a Chinese input method on, [ ] type 【 】, but the physical key is the same.
+  else if (e.code === "BracketLeft" || e.code === "BracketRight") { e.preventDefault(); nudgeReach(e.code === "BracketLeft" ? -0.05 : 0.05, 0); }
   else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); nudgeReach(0, e.key === "ArrowUp" ? -0.03 : 0.03); }
   else if (e.key === "v" || e.key === "V") { state.voice = !state.voice; if (!state.voice) hush(); earNote(state.voice ? "Napier will read his answers aloud" : "Napier will answer in writing only"); }
 });

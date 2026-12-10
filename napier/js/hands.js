@@ -56,10 +56,21 @@ export async function watchHands({ stream, video, bones, onFrame, reach }) {
   function draw(hands, kinds) {
     ctx.clearRect(0, 0, bones.width, bones.height);
     if (reach) {                     // the reach box: hands inside it can reach the whole wall
+      const x = reach.x0 * bones.width, y = reach.y0 * bones.height;
+      const w = (reach.x1 - reach.x0) * bones.width, h = (reach.y1 - reach.y0) * bones.height;
+      const tuning = performance.now() < (reach.highlightUntil || 0);   // just resized with [ ] ↑ ↓
       ctx.save();
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(240,160,70,.55)"; ctx.lineWidth = 1;
-      ctx.strokeRect(reach.x0 * bones.width, reach.y0 * bones.height,
-        (reach.x1 - reach.x0) * bones.width, (reach.y1 - reach.y0) * bones.height);
+      if (tuning) {                  // darken everything outside the box so its size is obvious
+        ctx.fillStyle = "rgba(0,0,0,.55)";
+        ctx.beginPath();
+        ctx.rect(0, 0, bones.width, bones.height);
+        ctx.rect(x, y, w, h);
+        ctx.fill("evenodd");
+      }
+      ctx.setLineDash(tuning ? [] : [4, 4]);
+      ctx.strokeStyle = tuning ? "#F0A046" : "rgba(240,160,70,.55)";
+      ctx.lineWidth = tuning ? 3 : 1;
+      ctx.strokeRect(x, y, w, h);
       ctx.restore();
     }
     hands.forEach((hand, i) => {
