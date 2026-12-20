@@ -23,6 +23,7 @@
   <nav aria-label="Main navigation">
     <a class="nav__name" href="index.html#intro">Yubo Zhang</a>
     <ul class="nav__links">
+      <li><a href="work.html">Work</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="play.html">Play</a></li>
       <li><a href="mailto:yubozhang1224@outlook.com">Contact me</a></li>
@@ -47,16 +48,6 @@
       carries a physical deck around. I wanted something on my phone that keeps
       the feeling of handling real cards.
     </p>
-  </section>
-
-  <section>
-    <h2>A ring you turn with your thumb</h2>
-    <p class="ask-page__lead">
-      The deck is a full circle centred on the bottom-right corner of the
-      screen, so a quarter of it is visible. Drag to rotate it, flick and it
-      keeps spinning. Tap a card and it flies to the top; tap it again and it
-      flies back to its own place. Draw one to twelve, then reveal.
-    </p>
     <!-- Screen recording from my phone (22 Nov 2026). Expo Go's developer
          button in the top-right corner is covered in this clip, and the status-bar
          strip I cropped off is filled back in as blank screen. -->
@@ -70,16 +61,78 @@
     </figure>
   </section>
 
+  <!-- ===== Design decisions (wording approved 20 Dec 2026) ===== -->
+  <section>
+    <h2>Made for one thumb</h2>
+    <p class="ask-page__lead">
+      You draw cards with the phone in one hand. So the deck is a full circle
+      centred on the bottom-right corner of the screen, and only a quarter of it
+      shows: turning it is the natural sweep of the right thumb. Drag to spin it,
+      flick and it keeps going, tap a card and it flies up to the tray; tap it
+      there and it flies back to its own place. REVEAL sits in the empty middle
+      of the ring, one short reach away. History, used now and then, can sit
+      where the thumb has to stretch.
+    </p>
+    <figure class="un-fig">
+      <img src="images/unspoken-thumb.jpg" width="1792" height="1000" loading="lazy"
+           alt="The draw screen with the right thumb's easy reach shaded over the bottom-right corner: the ring of cards and the REVEAL button sit inside it, the History button sits outside it at the top left">
+      <figcaption>The draw screen, with the right thumb's easy reach shaded (schematic).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Nothing to type, nothing explained</h2>
+    <p class="ask-page__lead">
+      Many tarot apps ask for your question and then tell you what the cards
+      mean. Unspoken does neither. The question stays in your head, which is
+      where the name comes from, and the meaning is something you talk through
+      with the friends you are drawing with. A card shows its face and its name,
+      and that is all.
+    </p>
+  </section>
+
+  <section>
+    <h2>Pulled one by one, revealed together</h2>
+    <p class="ask-page__lead">
+      The deck is shuffled once, when a round begins, never between picks, so
+      the cards you pull were already lying there, as in a real deck. You pull
+      one to twelve; they wait face down in the tray. Then the ring leaves, the
+      cards lay themselves out as a spread and turn over one after another, in
+      the order you chose them: a single reveal that everyone around the phone
+      watches.
+    </p>
+  </section>
+
   <section>
     <h2>Seventy-eight faces, drawn in code</h2>
     <p class="ask-page__lead">
-      There are no image files for the cards. Each face is reduced to the one
-      symbol that card is known for, drawn as vector lines: off-white card,
-      black ink, a single gold element, the name at the bottom. A reversed card
-      is the whole card turned upside down, as it would be on a table. The back
-      looks the same either way up, so nothing gives a card away before it
-      flips.
+      There are no image files for the cards. Every face is a short list of
+      lines, circles and polygons in the app's code, drawn the same way: an
+      index at the top, one symbol the card is known for in the middle, one gold
+      element and never more, the name at the bottom. A reversed card is the
+      whole card turned upside down, as it would be on a table. The back looks
+      the same either way up, so nothing gives a card away before it flips.
     </p>
+    <!-- Both drawings below are made from the app's own card data
+         (hw10-app/src/data/deck.ts), drawn by the same rules as card-art.tsx. -->
+    <figure class="un-fig">
+      <img src="images/unspoken-anatomy.svg" width="1792" height="720" loading="lazy"
+           alt="The Star drawn three ways: upright, with labels for the index XVII, the one symbol, the single gold element and the name; reversed, the whole card turned 180 degrees; and the back, a circle, diamond and inner circle on a vertical line, which looks the same either way up">
+      <figcaption>One card, upright and reversed, and the back.</figcaption>
+    </figure>
+    <p class="ask-page__lead">
+      The 56 suit cards follow one system. Each suit has a mark built from two
+      or three strokes: a staff with a twig for Wands, a bowl on a stem for Cups,
+      a thin blade with a guard for Swords, a ring with a dot for Pentacles.
+      Two to ten repeat the mark in mirror-symmetric layouts, with the first one
+      in gold. The four court cards put the mark inside a shape: a square for the
+      Page, a triangle for the Knight, a circle for the Queen, a diamond for the King.
+    </p>
+    <figure class="un-fig">
+      <img src="images/unspoken-deck.svg" width="1792" height="1593" loading="lazy"
+           alt="All 78 card faces: the 22 Major Arcana from The Fool to The World in two rows, then one row each for Wands, Cups, Swords and Pentacles, from Ace to King">
+      <figcaption>The whole deck: 22 Major Arcana, then the four suits from Ace to King.</figcaption>
+    </figure>
     <!-- Stills from a second recording on the same day. I had cropped the status bar
          off both recordings; that strip is filled back in as blank screen so the
          layout sits where it does on the phone. Nothing else is retouched. -->
@@ -90,7 +143,7 @@
            alt="A four-card spread: The Sun, The Tower reversed, Two of Swords, and Eight of Cups reversed, each numbered in gold">
       <img src="images/unspoken-spread-6.jpg" width="660" height="1434" loading="lazy"
            alt="A six-card spread: Ten of Pentacles, The Lovers, Seven of Swords, Six of Swords reversed, Nine of Wands and Three of Wands">
-      <figcaption>Running in Expo Go on my iPhone 16 Pro Max. The blue button in the corner is Expo Go's developer menu, not part of the app.</figcaption>
+      <figcaption>On the phone: the tray with two cards pulled, then spreads of four and six. Running in Expo Go on my iPhone 16 Pro Max; the blue button in the corner is Expo Go's developer menu, not part of the app.</figcaption>
     </figure>
     <p class="ask-page__lead">
       Every reading is saved on the phone when it is revealed. A history screen
@@ -101,11 +154,10 @@
   <section>
     <h2>How it was built</h2>
     <p class="ask-page__lead">
-      The interaction design is mine. I wrote it down as a specification with
-      thirty acceptance criteria before any code existed, and an AI agent built
-      the whole app from that document in one pass. A second agent, which had
-      not seen the build, reviewed the code against the specification. Then I
-      fixed what the review found and what I found by using it on my phone.
+      I wrote the design down as a specification with thirty acceptance criteria
+      before any code existed. An AI agent built the app from it, a second agent
+      that had not seen the build reviewed the code against it, and then I fixed
+      what the review found and what I found by using it on my phone.
     </p>
     <p class="ask-page__flow">
       Specification → agent build → independent review → fixes → polish

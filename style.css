@@ -771,6 +771,19 @@ a { color: inherit; }
   background: var(--c-fill);
 }
 
+/* A playable item (Forbes Crossing): the whole tile is the link; a one-line caption under it
+   in the small grey mono says what it is and that it opens. Hover underlines the caption. */
+.play__link { display: block; color: inherit; text-decoration: none; }
+.play__caption {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+.play__link:hover .play__caption,
+.play__link:focus-visible .play__caption { color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; }
+
 .play__empty {
   color: var(--c-muted);
   font-size: var(--t-sm);

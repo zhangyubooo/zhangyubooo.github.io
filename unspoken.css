@@ -8,6 +8,7 @@
      site's light-grey fill so the phone screen reads as an object on
      the page instead of a black hole in it.
    - The three screenshots are portrait, so they share one row.
+   - The diagrams (.un-fig) are drawn on the app's own black.
    - Same rules as the rest of the site: no shadow, no added colour.
    ============================================================ */
 
@@ -24,6 +25,25 @@
   aspect-ratio: var(--cover-ratio);
   background: var(--c-fill);
 }
+
+/* Diagrams drawn for this page (thumb reach, card anatomy, the whole deck).
+   They are black like the app, so the cards read as they do on the phone. */
+.un-fig {
+  margin: var(--s-4) 0 0;
+  max-width: 56rem;
+}
+.un-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.un-fig figcaption {
+  margin-top: var(--s-2);
+  max-width: 60ch;
+  font-size: var(--t-sm);
+  color: var(--c-muted);
+}
+.un-fig + .ask-page__lead { margin-top: var(--s-5); }
 
 /* Three phone screenshots side by side */
 .un-shots {
