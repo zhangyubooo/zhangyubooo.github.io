@@ -365,6 +365,12 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+/* A stronger version for a busy, bright bottom edge (the optical-fiber photo's lit fibers) */
+.work__media--shade-strong::after {
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, 0));
+}
+
 /* Caption: two lines, centred at the bottom of the screen, on top of the cover —
    the same place the reference site puts its project titles. Deliberately small:
    the work is the loud part. */
